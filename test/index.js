@@ -104,6 +104,19 @@ test('named chains', () => {
 
 });
 
+test('chain reuse', () => {
+	let { red, bold, underline } = CODES;
+	let style = kleur.red();
+
+	assert.is(style.bold('foo'), ANSI(red[0]) + ANSI(bold[0]) + 'foo' + ANSI(red[1]) + ANSI(bold[1]), '~> style.bold()');
+	assert.is(style.underline('foo'), ANSI(red[0]) + ANSI(underline[0]) + 'foo' + ANSI(red[1]) + ANSI(underline[1]), '~> style.underline() does not retain bold');
+	assert.is(style.bold('foo'), ANSI(red[0]) + ANSI(bold[0]) + 'foo' + ANSI(red[1]) + ANSI(bold[1]), '~> style.bold() – repeat');
+
+	let boldStyle = style.bold();
+	assert.is(boldStyle.underline('foo'), ANSI(red[0]) + ANSI(bold[0]) + ANSI(underline[0]) + 'foo' + ANSI(red[1]) + ANSI(bold[1]) + ANSI(underline[1]), '~> boldStyle.underline()');
+	assert.is(style.underline('foo'), ANSI(red[0]) + ANSI(underline[0]) + 'foo' + ANSI(red[1]) + ANSI(underline[1]), '~> branching does not mutate style');
+});
+
 test('disabled', () => {
 	kleur.enabled = false;
 	assert.is(kleur.red('foo'), 'foo', '~> raw text only');

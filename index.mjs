@@ -100,8 +100,12 @@ function init(open, close) {
 	};
 	return function (txt) {
 		if (this !== void 0 && this.has !== void 0) {
-			!!~this.has.indexOf(open) || (this.has.push(open),this.keys.push(blk));
-			return txt === void 0 ? this : $.enabled ? run(this.keys, txt+'') : txt+'';
+			let has = this.has, keys = this.keys;
+			if (!~has.indexOf(open)) {
+				has = has.concat(open);
+				keys = keys.concat(blk);
+			}
+			return txt === void 0 ? chain(has, keys) : $.enabled ? run(keys, txt+'') : txt+'';
 		}
 		return txt === void 0 ? chain([open], [blk]) : $.enabled ? run([blk], txt+'') : txt+'';
 	};
