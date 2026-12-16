@@ -52,6 +52,22 @@ test('integer', () => {
 	assert.is(kleur.blue(-1), ANSI(blue[0]) + '-1' + ANSI(blue[1]), '~> basic w/ negatives');
 });
 
+test('nested foreground colors preserve the chain order', () => {
+	assert.is(
+		kleur.red().blue(`before ${kleur.green('inside')} after`),
+		ANSI(31) + ANSI(34) + 'before ' + ANSI(32) + 'inside' + ANSI(39) +
+		ANSI(31) + ANSI(34) + ' after' + ANSI(39) + ANSI(39)
+	);
+});
+
+test('nested background colors preserve the chain order', () => {
+	assert.is(
+		kleur.bgBlue().bold().bgRed(`before ${kleur.bgGreen('inside')} after`),
+		ANSI(44) + ANSI(1) + ANSI(41) + 'before ' + ANSI(42) + 'inside' + ANSI(49) +
+		ANSI(44) + ANSI(41) + ' after' + ANSI(49) + ANSI(22) + ANSI(49)
+	);
+});
+
 // test('multiline', () => {
 // 	let { blue, bold, red, italic } = CODES;
 // 	assert.is(c.blue('hello\nworld'), ANSI(blue[0]) + 'hello' + ANSI(blue[1]) + '\n' + ANSI(blue[0]) + 'world' + ANSI(blue[1]), '~> basic');
