@@ -45,11 +45,11 @@ const $ = {
 };
 
 function run(arr, str) {
-	let i=0, tmp, beg='', end='';
-	for (; i < arr.length; i++) {
+	let i=arr.length, tmp, beg='', end='';
+	while (i--) {
 		tmp = arr[i];
-		beg += tmp.open;
-		end += tmp.close;
+		beg = tmp.open + beg;
+		end = tmp.close + end;
 		if (!!~str.indexOf(tmp.close)) {
 			str = str.replace(tmp.rgx, tmp.close + tmp.open);
 		}
